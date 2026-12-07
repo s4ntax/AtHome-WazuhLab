@@ -34,7 +34,7 @@ Lesson: an unverified backup is not a backup, and a restore onto this hardware m
 | Target disk | 512GB NVMe | Fast VM storage |
 | Filesystem | **ext4** (LVM-thin) | ZFS wants a lot of RAM for cache; RAM is reserved for the SIEM. See [ADR 0001](decisions/0001-ext4-over-zfs.md) |
 | Management NIC | Onboard Intel NIC | |
-| Management IP | Static, `10.0.50.51/24`, gateway `10.0.50.1` | Outside the DHCP range |
+| Management IP | Static, `10.0.x.x/24`, gateway `10.0.x.x` | Outside the DHCP range |
 | Other drives | Unplugged during install | So the installer could not select or wipe them |
 
 ## After install
