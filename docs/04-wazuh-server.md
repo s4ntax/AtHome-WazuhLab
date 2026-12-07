@@ -14,7 +14,7 @@ Vendor guidance for a quickstart (single-host) deployment at 1 to 25 agents is 4
 | Disk | 100GB, SCSI, `local-lvm`, discard and SSD emulation on |
 | Network | VirtIO on `vmbr0` |
 | Guest agent | `qemu-guest-agent` installed |
-| Address | `10.0.50.43`, reserved in Omada |
+| Address | `10.0.x.x`, reserved in Omada |
 
 ## OS support note
 
@@ -28,7 +28,7 @@ Ubuntu 26.04 was not on the vendor's list of supported operating systems when I 
 4. Took a Proxmox snapshot, `ubuntu-clean`, as the rollback point.
 5. Downloaded the Wazuh installation assistant for the 4.14 branch, read it, and ran the all-in-one install (`-a`). I stayed on the stable 4.x branch rather than the 5.0 release candidate.
 6. Saved the generated `admin` password to a password manager.
-7. Logged into the dashboard at `https://10.0.50.43` (self-signed certificate warning expected).
+7. Logged into the dashboard at `https://10.0.x.x` (self-signed certificate warning expected).
 8. Snapshotted again, `wazuh-installed`, and ran a vzdump backup to `hdd1tb`.
 
 ## Verification
