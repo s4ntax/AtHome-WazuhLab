@@ -5,7 +5,7 @@
 ## Enrollment
 
 1. In the dashboard: Server management > Endpoints Summary > Deploy new agent.
-2. Selected Windows, entered the manager address `10.0.50.43`, and named the agent clearly.
+2. Selected Windows, entered the manager address `10.0.x.x`, and named the agent clearly.
 3. Ran the generated command in an elevated PowerShell on the endpoint, then started the service.
 4. Confirmed the agent shows **Active** in Endpoints Summary.
 
