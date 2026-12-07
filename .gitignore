@@ -1,0 +1,31 @@
+# Secrets and credentials: never commit these
+*.pem
+*.key
+id_*
+!*.pub.example
+wazuh-passwords.txt
+wazuh-install-files.tar
+*.env
+.env*
+secrets/
+credentials*
+
+# Raw, unredacted evidence
+raw/
+unredacted/
+screenshots/raw/
+*.pcap
+*.pcapng
+
+# Backups and disk images
+*.vma
+*.vma.zst
+*.tar.zst
+*.vbk
+*.iso
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
