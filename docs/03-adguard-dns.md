@@ -10,7 +10,7 @@ DNS logs are the highest-value, lowest-effort telemetry on a home network. HTTPS
 |---|---|
 | Type | Unprivileged LXC, Debian 13 template |
 | Resources | 1 core, 512MB RAM, 512MB swap, 8GB disk on `local-lvm` |
-| Address | Static `10.0.50.53/24`, gateway `10.0.50.1` |
+| Address | Static `10.0.x.x/24`, gateway `10.0.x.1` |
 | Why Debian, not Ubuntu | Ubuntu's built-in resolver listens on port 53 and can conflict with AdGuard |
 
 ### Install
@@ -32,14 +32,14 @@ DNS logs are the highest-value, lowest-effort telemetry on a home network. HTTPS
 
 In the Omada controller, under the LAN network's DHCP settings (Settings > Wired Networks > the LAN's edit page, not the WAN page):
 
-- Primary DNS: `10.0.50.53` (AdGuard)
-- Secondary DNS: `10.0.50.1` (router), as a safety net while testing
+- Primary DNS: `10.0.x.x` (AdGuard)
+- Secondary DNS: `10.0.x.1` (router), as a safety net while testing
 
 Clients pick up the new DNS when their DHCP lease renews.
 
 ## Verification
 
-1. `nslookup google.com 10.0.50.53` returned an answer.
+1. `nslookup google.com 10.0.x.x` returned an answer.
 2. The query appeared in AdGuard's Query Log with the client IP.
 3. After the DHCP change, `ipconfig /release`, `/renew`, `/all` showed AdGuard first in the DNS server list, and the client's lookups appeared in the log.
 
