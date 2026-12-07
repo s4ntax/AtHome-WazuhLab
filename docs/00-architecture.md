@@ -21,13 +21,13 @@ flowchart TB
     SW --- NAS[NAS]
     SW --- SW2[SG105E at desk]
     SW2 --- PC[Main desktop]
-    SW --- PVE[Proxmox 10.0.50.51]
-    PVE --- AG[AdGuard LXC<br/>10.0.50.53]
-    PVE --- WZ[Wazuh VM<br/>10.0.50.43]
+    SW --- PVE[Proxmox 10.0.x.x]
+    PVE --- AG[AdGuard LXC<br/>10.0.x.x]
+    PVE --- WZ[Wazuh VM<br/>10.0.x.x]
     PC -. Wazuh agent .-> WZ
 ```
 
-Network: single LAN, `10.0.50.0/24`, gateway `10.0.50.1`. DHCP hands out AdGuard (`10.0.50.53`) as primary DNS and the router as secondary.
+Network: single LAN, `10.0.x.0/24`, gateway `10.0.x.1`. DHCP hands out AdGuard (`10.0.x.x`) as primary DNS and the router as secondary.
 
 ### Proxmox storage
 
