@@ -1,0 +1,80 @@
+Tested: 2026-12-08 on Wazuh 4.14.11 using wazuh-logtest
+Note: run with a temporary edit to rule 60000 (see docs/runbooks/test-eventchannel-rules.md). The edit has been reverted.
+Result: positive -> 100100 level 3. negative -> 92058 level 12.
+
+Starting wazuh-logtest v4.14.11
+Type one log per line
+
+{"win":{"system":{"providerName":"Microsoft-Windows-Sysmon","eventID":"1","channel":"Microsoft-Windows-Sysmon/Operational","computer":"WORKSTATION","severityValue":"INFORMATION","level":"4"},"eventdata":{"originalFileName":"sdbinst.exe","image":"C:\\Windows\\System32\\sdbinst.exe","product":"Microsoft Windows Operating System","description":"Application Compatibility Database Installer","company":"Microsoft Corporation","commandLine":"C:\\Windows\\System32\\sdbinst.exe -m -bg","currentDirectory":"C:\\Windows\\system32\\","user":"NT AUTHORITY\\SYSTEM","integrityLevel":"System","parentImage":"C:\\Windows\\System32\\svchost.exe","parentCommandLine":"C:\\Windows\\system32\\svchost.exe -k LocalSystemNetworkRestricted -p -s PcaSvc","parentUser":"NT AUTHORITY\\SYSTEM","hashes":"SHA256=12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930"}}}
+
+**Phase 1: Completed pre-decoding.
+        full event: '{"win":{"system":{"providerName":"Microsoft-Windows-Sysmon","eventID":"1","channel":"Microsoft-Windows-Sysmon/Operational","computer":"WORKSTATION","severityValue":"INFORMATION","level":"4"},"eventdata":{"originalFileName":"sdbinst.exe","image":"C:\\Windows\\System32\\sdbinst.exe","product":"Microsoft Windows Operating System","description":"Application Compatibility Database Installer","company":"Microsoft Corporation","commandLine":"C:\\Windows\\System32\\sdbinst.exe -m -bg","currentDirectory":"C:\\Windows\\system32\\","user":"NT AUTHORITY\\SYSTEM","integrityLevel":"System","parentImage":"C:\\Windows\\System32\\svchost.exe","parentCommandLine":"C:\\Windows\\system32\\svchost.exe -k LocalSystemNetworkRestricted -p -s PcaSvc","parentUser":"NT AUTHORITY\\SYSTEM","hashes":"SHA256=12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930"}}}'
+
+**Phase 2: Completed decoding.
+        name: 'json'
+        win.eventdata.commandLine: 'C:\Windows\System32\sdbinst.exe -m -bg'
+        win.eventdata.company: 'Microsoft Corporation'
+        win.eventdata.currentDirectory: 'C:\Windows\system32\'
+        win.eventdata.description: 'Application Compatibility Database Installer'
+        win.eventdata.hashes: 'SHA256=12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930'
+        win.eventdata.image: 'C:\Windows\System32\sdbinst.exe'
+        win.eventdata.integrityLevel: 'System'
+        win.eventdata.originalFileName: 'sdbinst.exe'
+        win.eventdata.parentCommandLine: 'C:\Windows\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s PcaSvc'
+        win.eventdata.parentImage: 'C:\Windows\System32\svchost.exe'
+        win.eventdata.parentUser: 'NT AUTHORITY\SYSTEM'
+        win.eventdata.product: 'Microsoft Windows Operating System'
+        win.eventdata.user: 'NT AUTHORITY\SYSTEM'
+        win.system.channel: 'Microsoft-Windows-Sysmon/Operational'
+        win.system.computer: 'WORKSTATION'
+        win.system.eventID: '1'
+        win.system.level: '4'
+        win.system.providerName: 'Microsoft-Windows-Sysmon'
+        win.system.severityValue: 'INFORMATION'
+
+**Phase 3: Completed filtering (rules).
+        id: '100100'
+        level: '3'
+        description: 'Benign: sdbinst.exe background merge (tuned from 92058)'
+        groups: '['local', 'sysmon', 'tuning']'
+        firedtimes: '1'
+        mail: 'False'
+**Alert to be generated.
+
+{"win":{"system":{"providerName":"Microsoft-Windows-Sysmon","eventID":"1","channel":"Microsoft-Windows-Sysmon/Operational","computer":"WORKSTATION","severityValue":"INFORMATION","level":"4"},"eventdata":{"originalFileName":"sdbinst.exe","image":"C:\\Windows\\System32\\sdbinst.exe","product":"Microsoft Windows Operating System","description":"Application Compatibility Database Installer","company":"Microsoft Corporation","commandLine":"sdbinst.exe C:\\Users\\Public\\custom.sdb","currentDirectory":"C:\\Users\\Public\\","user":"WORKSTATION\\someuser","integrityLevel":"High","parentImage":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","parentCommandLine":"powershell.exe -NoProfile","parentUser":"WORKSTATION\\someuser","hashes":"SHA256=12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930"}}}
+
+**Phase 1: Completed pre-decoding.
+
+**Phase 2: Completed decoding.
+        name: 'json'
+        win.eventdata.commandLine: 'sdbinst.exe C:\Users\Public\custom.sdb'
+        win.eventdata.company: 'Microsoft Corporation'
+        win.eventdata.currentDirectory: 'C:\Users\Public\'
+        win.eventdata.description: 'Application Compatibility Database Installer'
+        win.eventdata.hashes: 'SHA256=12CD20D87A62F4A8B2D26149A58664EF32581565813CE90D2BE103C27A784930'
+        win.eventdata.image: 'C:\Windows\System32\sdbinst.exe'
+        win.eventdata.integrityLevel: 'High'
+        win.eventdata.originalFileName: 'sdbinst.exe'
+        win.eventdata.parentCommandLine: 'powershell.exe -NoProfile'
+        win.eventdata.parentImage: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+        win.eventdata.parentUser: 'WORKSTATION\someuser'
+        win.eventdata.product: 'Microsoft Windows Operating System'
+        win.eventdata.user: 'WORKSTATION\someuser'
+        win.system.channel: 'Microsoft-Windows-Sysmon/Operational'
+        win.system.computer: 'WORKSTATION'
+        win.system.eventID: '1'
+        win.system.level: '4'
+        win.system.providerName: 'Microsoft-Windows-Sysmon'
+        win.system.severityValue: 'INFORMATION'
+
+**Phase 3: Completed filtering (rules).
+        id: '92058'
+        level: '12'
+        description: 'Application Compatibility Database launched'
+        groups: '['sysmon', 'sysmon_eid1_detections', 'windows']'
+        firedtimes: '1'
+        mail: 'True'
+        mitre.id: '['T1546.011']'
+        mitre.tactic: '['Privilege Escalation', 'Persistence']'
+        mitre.technique: '['Application Shimming']'
+**Alert to be generated.
